@@ -1,14 +1,16 @@
 import { h, clear, poll } from '../dom.js';
 import { listJobs, deleteJob } from '../api.js';
+import { paths } from '../routes.js';
 import { jobStatusLabel, isFinalJobStatus, formatDateTime, canDeleteJob } from '../status.js';
 
 export function jobsView(root, { login } = {}) {
   const error = h('p', { class: 'error', role: 'alert', hidden: true });
   const body = h('div');
   root.append(
+    h('p', {}, h('a', { href: paths.portal() }, '← 서비스 목록')),
     h('div', { class: 'page-head' },
-      h('h1', {}, '작업 목록'),
-      h('a', { class: 'button primary', href: '#/new' }, '새 작업 만들기')),
+      h('h1', {}, '쇼츠 자동 생성: 작업 목록'),
+      h('a', { class: 'button primary', href: paths.shortsNew() }, '새 작업 만들기')),
     error,
     body,
   );
@@ -62,7 +64,7 @@ function renderTable(container, jobs, login, onDelete) {
   }
   const rows = jobs.map((j) =>
     h('tr', {},
-      h('td', {}, h('a', { href: `#/jobs/${encodeURIComponent(j.jobId)}` }, j.title || j.fileName)),
+      h('td', {}, h('a', { href: paths.shortsJob(j.jobId) }, j.title || j.fileName)),
       h('td', {}, j.fileName),
       h('td', {}, h('span', { class: `badge badge-${String(j.status).toLowerCase()}` }, jobStatusLabel(j.status))),
       h('td', {}, j.ownerLogin),

@@ -5,6 +5,18 @@ import { loginView } from './views/login.js';
 import { jobsView } from './views/jobs.js';
 import { newJobView } from './views/newjob.js';
 import { jobView } from './views/job.js';
+import { portalView } from './views/portal.js';
+import { talksView, notFoundView } from './views/talks.js';
+import { parseRoute } from './routes.js';
+
+const VIEWS = {
+  portal: portalView,
+  shortsJobs: jobsView,
+  shortsNew: newJobView,
+  shortsJob: jobView,
+  talks: talksView,
+  notFound: notFoundView,
+};
 
 const app = document.getElementById('app');
 const userBox = document.getElementById('user');
@@ -30,11 +42,12 @@ function renderUser() {
   clear(userBox);
   if (!me) return;
   const avatar = safeUrl(me.avatarUrl);
-  userBox.append(
+  // DOM의 append는 null을 "null" 글자로 붙이므로 h()로 감싸 null을 건너뛴다.
+  userBox.append(h('span', { class: 'user-box' },
     avatar ? h('img', { class: 'avatar', src: avatar, alt: '', width: 28, height: 28 }) : null,
     h('span', { class: 'login-name' }, me.login),
     h('button', { type: 'button', class: 'button', onclick: onLogout }, '로그아웃'),
-  );
+  ));
 }
 
 async function onLogout() {
@@ -48,19 +61,11 @@ async function onLogout() {
 
 function route() {
   if (!me) return;
-  const hash = location.hash || '#/';
-  const job = hash.match(/^#\/jobs\/([^/]+)$/);
-  if (hash === '#/new') show(newJobView);
-  else if (job) {
-    let id;
-    try {
-      id = decodeURIComponent(job[1]);
-    } catch {
-      return show(jobsView, { login: me.login });
-    }
-    show(jobView, { id });
+  const r = parseRoute(location.hash);
+  if (r.redirect) {
+    history.replaceState(null, '', r.redirect);
   }
-  else show(jobsView, { login: me.login });
+  show(VIEWS[r.name], { ...r.params, login: me.login });
 }
 
 async function start() {

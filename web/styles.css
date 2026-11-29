@@ -39,7 +39,7 @@ h3 { font-size: 1.05rem; margin: 0 0 .25rem; }
 .skip:focus { left: .5rem; top: .5rem; background: var(--card); padding: .4rem .6rem; z-index: 10; }
 .site-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 1.25rem; background: var(--card); border-bottom: 1px solid var(--border); }
 .brand { font-weight: 700; color: var(--fg); text-decoration: none; }
-#user { display: flex; align-items: center; gap: .6rem; }
+#user, .user-box { display: flex; align-items: center; gap: .6rem; }
 .avatar { border-radius: 50%; }
 main { max-width: 72rem; margin: 0 auto; padding: 1.25rem; }
 main:focus { outline: none; }
@@ -104,3 +104,11 @@ figcaption { font-weight: 600; }
   .outputs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
   .site-header { flex-wrap: wrap; }
 }
+
+.service-grid { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.service-card > a, .service-card > div { display: flex; flex-direction: column; gap: .5rem; height: 100%; box-sizing: border-box; padding: 1.1rem 1.25rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; color: var(--fg); text-decoration: none; }
+.service-card > a:hover, .service-card > a:focus-visible { border-color: var(--accent); }
+.service-card h2 { margin: 0; font-size: 1.15rem; }
+.service-card p { margin: 0; flex: 1; color: var(--muted); }
+.service-card .button, .service-card .badge { align-self: flex-start; }
+.service-card.planned > div { opacity: .75; }

@@ -5,6 +5,7 @@ import {
   jobStatusLabel, renderStatusLabel, isFinalJobStatus, hasRendering, sortedRenders, LAYOUTS, safeUrl,
 } from '../status.js';
 import { createEditor } from './editor.js';
+import { paths } from '../routes.js';
 
 export function jobView(root, { id }) {
   const title = h('h1', {}, '작업');
@@ -13,7 +14,7 @@ export function jobView(root, { id }) {
   const candidatesBox = h('div');
   const editorBox = h('div');
   const rendersBox = h('section', { 'aria-label': '렌더링 결과' });
-  root.append(h('p', {}, h('a', { href: '#/' }, '← 작업 목록')), title, statusLine, error, candidatesBox, editorBox, rendersBox);
+  root.append(h('p', {}, h('a', { href: paths.shortsJobs() }, '← 쇼츠 작업 목록')), title, statusLine, error, candidatesBox, editorBox, rendersBox);
 
   let editor = null;
   let candidatesShown = false;

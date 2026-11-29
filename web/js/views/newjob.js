@@ -2,6 +2,7 @@ import { h } from '../dom.js';
 import { createJob, startJob } from '../api.js';
 import { uploadFile } from '../upload.js';
 import { checkFileSize, formatProgress, formatMB } from '../status.js';
+import { paths } from '../routes.js';
 
 export function newJobView(root) {
   const fileInput = h('input', { id: 'file', type: 'file', accept: 'video/*,.mp4,.mov,.mkv,.webm' });
@@ -65,7 +66,7 @@ export function newJobView(root) {
       }
       stage.textContent = '분석을 시작하는 중…';
       await startJob(created.jobId);
-      if (!gone) location.hash = `#/jobs/${encodeURIComponent(created.jobId)}`;
+      if (!gone) location.hash = paths.shortsJob(created.jobId);
     } catch (e) {
       if (gone) return;
       stage.textContent = '';
@@ -80,7 +81,7 @@ export function newJobView(root) {
   const form = h('form', { class: 'card', onsubmit: (e) => { e.preventDefault(); run(); } },
     h('div', { class: 'field' }, h('label', { for: 'file' }, '영상 파일 (최대 5 GiB)'), fileInput, fileNote),
     h('div', { class: 'field' }, h('label', { for: 'title' }, '작업 이름 (선택)'), titleInput),
-    h('div', { class: 'actions' }, submit, retry, h('a', { class: 'button', href: '#/' }, '취소')),
+    h('div', { class: 'actions' }, submit, retry, h('a', { class: 'button', href: paths.shortsJobs() }, '취소')),
     stage, bar, error);
   root.append(h('h1', {}, '새 작업'), form);
 
